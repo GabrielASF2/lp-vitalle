@@ -156,7 +156,7 @@ form.addEventListener("submit", async (event) => {
       empreendimento: data.get("empreendimento")
     });
   } catch (error) {
-    showError("Não foi possível enviar agora. Ligue para (21) 3535-9551 e diga se o seu interesse é Árbore, Walk ou Park.");
+    showError("Não foi possível enviar agora. Ligue para (21) 96890-1914 e diga se o seu interesse é Árbore, Walk ou Park.");
     submit.disabled = false;
     submit.textContent = "Quero ser atendido agora";
   }
