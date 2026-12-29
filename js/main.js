@@ -2,6 +2,7 @@
 // Troque a URL se o CRM for outro. No sucesso, a página dispara
 // dataLayer { event: "generate_lead", empreendimento } para o GTM.
 const LEAD_ENDPOINT = "https://lps-vitale-api-leads-vitale.es1vsl.easypanel.host/api/lead";
+const THANKS_URL = "https://lp-obrigado.pages.dev/";
 
 const nomes = {
   arbore: "Árbore",
@@ -145,16 +146,15 @@ form.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error("fail");
 
-    const produtoNome = nomes[data.get("empreendimento")] || "os empreendimentos";
-    document.querySelector("#success-text").textContent =
-      `Um consultor da Vitale entra em contato sobre ${produtoNome}. Se preferir falar agora, ligue para a construtora.`;
-    form.hidden = true;
-    successBox.hidden = false;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: "generate_lead",
       empreendimento: data.get("empreendimento")
     });
+    const thanks = new URL(THANKS_URL);
+    thanks.searchParams.set("produto", data.get("empreendimento") || "ajuda");
+    thanks.searchParams.set("origem", "zona-oeste");
+    window.location.href = thanks.toString();
   } catch (error) {
     showError("Não foi possível enviar agora. Ligue para (21) 96890-1914 e diga se o seu interesse é Árbore, Walk ou Park.");
     submit.disabled = false;
