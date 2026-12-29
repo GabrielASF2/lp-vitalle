@@ -1,7 +1,7 @@
 // As LPs atuais enviam o lead para /api/lead.php.
 // Troque a URL se o CRM for outro. No sucesso, a página dispara
 // dataLayer { event: "generate_lead", empreendimento } para o GTM.
-const LEAD_ENDPOINT = "/api/lead.php";
+const LEAD_ENDPOINT = "https://lps-vitale-api-leads-vitale.es1vsl.easypanel.host/api/lead";
 
 const nomes = {
   arbore: "Árbore",
